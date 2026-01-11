@@ -15,6 +15,25 @@ def db_conn():
         port =os.getenv("DB_PORT")
     )
 
+######Code specifically for render ###############
+def init_db():
+    conn= db_conn()
+    cur=conn.cursor()
+    cur.execute("""
+    CREATE TABLE IF NOT EXIST todo_list(
+        id SERIAL PRIMARY KEY,
+        title VARCHAR(50),
+        descriptiions VARCHAR(200),
+        created_at TIMESTAMP DEFUALT NOW(),
+        duration DECIMAL,
+        is_done BOOLEAN DEFUALT FALSE
+    );
+""")
+    conn.commit()
+    cur.close()
+    conn.close()
+################################################
+
 app=Flask(__name__)
 
 @app.route('/')
